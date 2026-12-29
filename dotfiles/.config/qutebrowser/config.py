@@ -10,6 +10,9 @@ from urllib.parse import urlencode
 c = c  # noqa
 config = config  # noqa
 
+# Load autoconfig.yml for all the things set via UI
+config.load_autoconfig()
+
 STARTPAGE = 'file:///home/{{@@ env["USER"] @@}}/.config/qutebrowser/home.html'
 PURPLE = '#470f77'
 
@@ -43,10 +46,6 @@ def get_ddg():
 
 
 DDG = get_ddg()
-
-## This is here so configs done via the GUI are still loaded.
-## Remove it to not load settings done via the GUI.
-config.load_autoconfig(False)
 
 ## Aliases for commands. The keys of the given dictionary are the
 ## aliases, while the values are the commands they map to.
