@@ -224,6 +224,8 @@ bindsym Print exec --no-startup-id $scrot  # All screens
 bindsym Mod1+Sys_Req exec --no-startup-id $scrot -u  # Focused window
 bindsym --release Ctrl+Print exec --no-startup-id $scrot -s  # Select rectangle
 
+bindsym $mod+comma exec --no-startup-id killall flemozi || /bin/true && flemozi
+
 bindsym $mod+f exec --no-startup-id $raiseorlaunch -W $ws_ff -c firefox -s Navigator
 bindsym $mod+Mod1+f exec --no-startup-id firefox
 bindsym $mod+shift+f move container to workspace $ws_ff; workspace $ws_ff
@@ -349,6 +351,7 @@ for_window [title="Developer Tools - "] floating disable
 for_window [class="Hydrogen" title="Mixer"] floating enable
 for_window [class="gpxsee"] floating enable
 for_window [class="Flemozi"] floating enable
+for_window [class="netbird"] floating enable
 
 # IntelliJ
 for_window [class="jetbrains-pycharm"] focus_on_window_activation none
@@ -423,7 +426,8 @@ exec --no-startup-id xinput set-prop "SynPS/2 Synaptics TouchPad" "libinput Acce
 exec --no-startup-id xinput set-prop "SynPS/2 Synaptics TouchPad" "libinput Left Handed Enabled" 1
 
 exec --no-startup-id hamster
-exec --no-startup-id headsetcontrol -s 40
+# exec --no-startup-id headsetcontrol -s 40
+exec --no-startup-id netbird
 {%@@ endif @@%}
 
 exec --no-startup-id ~/code/streamwall/src/streamwall/streamwall.sh -tbn
